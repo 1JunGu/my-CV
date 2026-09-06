@@ -1,0 +1,112 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+% Awesome CV LaTeX Template for CV/Resume
+%
+% This template has been downloaded from:
+% https://github.com/posquit0/Awesome-CV
+%
+% Author:
+% Claud D. Park <posquit0.bj@gmail.com>
+% http://www.posquit0.com
+%
+% Template license:
+% CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+%
+
+
+%-------------------------------------------------------------------------------
+% CONFIGURATIONS
+%-------------------------------------------------------------------------------
+% A4 paper size by default, use 'letterpaper' for US letter
+\documentclass[11pt, a4paper]{awesome-cv}
+
+% Configure page margins with geometry
+\geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
+
+% Color for highlights
+% Awesome Colors: awesome-emerald, awesome-skyblue, awesome-red, awesome-pink, awesome-orange
+%                 awesome-nephritis, awesome-concrete, awesome-darknight
+\colorlet{awesome}{awesome-red}
+% Uncomment if you would like to specify your own color
+%\definecolor{awesome}{HTML}{0d356a}
+
+% Colors for text
+% Uncomment if you would like to specify your own color
+% \definecolor{darktext}{HTML}{414141}
+% \definecolor{text}{HTML}{333333}
+% \definecolor{graytext}{HTML}{5D5D5D}
+% \definecolor{lighttext}{HTML}{999999}
+% \definecolor{sectiondivider}{HTML}{5D5D5D}
+
+% Set false if you don't want to highlight section with awesome color
+\setbool{acvSectionColorHighlight}{true}
+
+% If you would like to change the social information separator from a pipe (|) to something else
+\renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
+
+
+%-------------------------------------------------------------------------------
+%	PERSONAL INFORMATION
+%	Comment any of the lines below if they are not required
+%-------------------------------------------------------------------------------
+% Available options: circle|rectangle,edge/noedge,left/right
+% \photo{./examples/profile.png}
+\name{}{Jun Gu}
+%\position{Postdoctoral Scientist{\enskip\cdotp\enskip}University of Science and Technology of China}
+%\address{No.96, Jinzhai Road, Hefei, 23006, China}
+
+%\mobile{(+86) 15856150099}
+\email{jungu.atmos@gmail.com}
+%\dateofbirth{January 10th, 1999}
+\homepage{1jungu.github.io}
+\github{1jungu}
+% \linkedin{1jungu}
+% \twitter{@LinjunGu99}
+\googlescholar{s65qH50AAAAJ}{Jun Gu}
+\orcid{0000-0001-6129-3191}
+%% \firstname and \lastname will be used
+% \extrainfo{extra information}
+
+\quote{``Protect us with advanced models in a chaotic world"}
+
+%-------------------------------------------------------------------------------
+%	BIBLIOGRAPHY
+%-------------------------------------------------------------------------------
+%\addbibresource{cv/publications.bib} % Specify the bibliography file to include publications
+\addbibresource{my_publications.bib} % Specify the bibliography file to include publications
+%\setlength{\bibhang}{0pt}
+
+
+%-------------------------------------------------------------------------------
+\begin{document}
+
+% Print the header with above personal information
+% Give optional argument to change alignment(C: center, L: left, R: right)
+\makecvheader
+
+% Print the footer with 3 arguments(<left>, <center>, <right>)
+% Leave any of these blank if they are not needed
+\makecvfooter
+  {\today}
+  {Jun Gu~~~·~~~Curriculum Vitae}
+  {\thepage}
+
+
+%-------------------------------------------------------------------------------
+%	CV/RESUME CONTENT
+%	Each section is imported separately, open each file in turn to modify content
+%-------------------------------------------------------------------------------
+\input{cv-en/research-interests.tex}
+\input{cv-en/education.tex}
+\input{cv-en/experiences.tex}
+\input{cv-en/key-publications.tex}
+\input{cv-en/presentation.tex}
+\input{cv-en/honors.tex}
+\input{cv-en/grants.tex}
+\input{cv-en/academic-service.tex}
+\input{cv-en/skills.tex}
+\input{cv-en/coauthored-publications.tex}
+%\input{cv/miscellaneous.tex}
+
+%-------------------------------------------------------------------------------
+\end{document}

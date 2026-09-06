@@ -1,0 +1,56 @@
+# LaTeX intermediates
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.idx
+*.ilg
+*.ind
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+*.xdv
+*.dvi
+*.ps
+
+# Generated PDFs (keep source, rebuild as needed)
+*.pdf
+
+# XeLaTeX / latexmk build dirs
+build-CV-cn/
+build-CV-en/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors / IDE
+.vscode/
+*.swp
+*.swo
+*~
+*.bak
+
+# Archives
+*.zip
+*.7z
+*.rar
