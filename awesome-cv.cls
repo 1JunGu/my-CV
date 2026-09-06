@@ -708,7 +708,39 @@
   {\fontsize{9pt}{1em}\bodyfont\color{darktext}#1,
   \textit{\textbf{#2}}\par}
   \vspace{-2mm}
-  \hspace*{0.8em}{\fontsize{8pt}{1em}\bodyfont\color{darktext}#3, \color{graytext}Grant No. #5, \textit{#6}, #4\par}%
+  \hspace*{0.8em}{\fontsize{8pt}{1em}\bodyfont\color{darktext}#3, \color{graytext}Grant No. #5 (\textit{#6}), #4\par}%
+}
+
+% Grouped grants: category headings, bullet spacing and entry layout.
+\newlength{\cvgrantperiodwidth}
+\setlength{\cvgrantperiodwidth}{3.5cm}
+\newenvironment{cvgrantcategory}[1]{%
+  \par\vspace{-1.0mm}%
+  \noindent{\fontsize{10pt}{12pt}\bodyfont\bfseries\color{awesome}#1\par}%
+  \nobreak
+  \fontsize{9pt}{10.5pt}\bodyfont\mdseries\color{darktext}%
+  \begin{itemize}[label=\textcolor{graytext}{\textbullet},
+    leftmargin=1em, labelsep=4pt, topsep=2pt, partopsep=-5pt,
+    parsep=0pt, itemsep=3pt]%
+}{%
+  \end{itemize}%
+}
+
+% Usage: \cvgrantentry{title}{source}{type}{grant number}{amount}{period}
+\newcommand*{\cvgrantentry}[6]{%
+  \item
+  \begingroup
+    \setlength{\parskip}{0pt}%
+    \raggedright
+    {\fontsize{9pt}{10.5pt}\bodyfont\bfseries\color{darktext}#1\par}%
+    \nobreak
+    \fontsize{8pt}{9.5pt}\bodyfont\mdseries\color{graytext}%
+    \noindent
+    \parbox[t]{\dimexpr\linewidth-\cvgrantperiodwidth-1em\relax}{%
+      \raggedright#2, #3, Grant No. #4 (#5)}%
+    \hfill
+    \parbox[t]{\cvgrantperiodwidth}{\raggedleft\slshape#6}\par
+  \endgroup
 }
 
 % Define an entry of academic services
@@ -900,32 +932,50 @@
 % Usage in section files before \printbibliography:
 %   \setcounter{acvpub}{0}              % reset (or continue) numbering
 %   \renewcommand{\publabelprefix}{J}  % label prefix (J / C / ...)
+% Reserve the same two-digit label column for every entry. Right-align labels
+% and keep the title, wrapped lines, authors and venue on one left edge.
 \newcounter{acvpub}
 \newcommand*{\publabelprefix}{J}
+\newlength{\acvpublabelwidth}
+\newlength{\acvpublabelsep}
+\setlength{\acvpublabelsep}{4pt}
+\newcommand*{\acvpublabel}{%
+  {\fontsize{9pt}{1em}\selectfont\bfseries\bodyfont\color{darktext}%
+   [\publabelprefix\theacvpub]}}
 \defbibenvironment{bibliography}
-  {\list{\stepcounter{acvpub}%
-         {\fontsize{9pt}{1em}\bfseries\bodyfont\color{darktext}[\publabelprefix\theacvpub]}}%
-    {\setlength{\leftmargin}{1.8em}%
-     \setlength{\labelwidth}{3.0em}%
-     \setlength{\labelsep}{0.4em}%
+  {\list{}{%
+     \setlength{\leftmargin}{0pt}%
+     \setlength{\labelwidth}{0pt}%
+     \setlength{\labelsep}{0pt}%
+     \setlength{\itemindent}{0pt}%
+     \setlength{\listparindent}{0pt}%
      \setlength{\itemsep}{0pt}%
      \setlength{\parsep}{0pt}%
-     \setlength{\topsep}{0pt}}}
+     \setlength{\topsep}{0pt}%
+     \setlength{\partopsep}{0pt}%
+     \setlength{\parindent}{0pt}}}
   {\endlist}
-  {\item}
+  {\item
+   \stepcounter{acvpub}%
+   \settowidth{\acvpublabelwidth}{%
+     {\fontsize{9pt}{1em}\bodyfont\bfseries\selectfont[\publabelprefix99]}}%
+   \addtolength{\acvpublabelwidth}{\acvpublabelsep}%
+   \leftskip=\acvpublabelwidth
+   \noindent\hskip-\leftskip
+   \makebox[\acvpublabelwidth][r]{\acvpublabel\hspace{\acvpublabelsep}}}
 
 \DeclareBibliographyDriver{article}{%
-  {
+  {%
     \fontsize{9pt}{1em}\bfseries\bodyfont\color{darktext}%
     \printfield{title}%
     \par%
-  }
-  {
-    \fontsize{9pt}{1em}\bodyfont\color{darktext}
+  }%
+  {%
+    \fontsize{9pt}{1em}\bodyfont\color{darktext}%
     \printnames{author}%
     \par%
     \newblock%
-  }
+  }%
     {%
       \fontsize{8pt}{1em}\bodyfont\color{graytext}%
       \usebibmacro{journal}%
@@ -941,17 +991,17 @@
 
 
 \DeclareBibliographyDriver{inproceedings}{%
-  {
+  {%
     \fontsize{9pt}{1em}\bfseries\bodyfont\color{darktext}%
     \printfield{title}%
     \par%
-  }
-  {
+  }%
+  {%
     \fontsize{9pt}{1em}\bodyfont\color{darktext}%
     \printnames{author}%
     \par%
     \newblock%
-  }
+  }%
   {%
     \fontsize{8pt}{1em}\bodyfont\color{graytext}%
     \printfield{booktitle}%
@@ -962,7 +1012,7 @@
     \setunit{\addcomma\space}%
     \printfield{doi}%
     \par%
-  }
+  }%
   \par\vspace{0.3\baselineskip}
 }
 
@@ -1066,6 +1116,4 @@
     {\addcomma\space}
     {}%
 }
-
-
 
