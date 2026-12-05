@@ -1013,6 +1013,9 @@
     \printfield{doi}%
     \par%
   }%
+  \iffieldundef{addendum}{}{%
+    {\fontsize{8pt}{1em}\bodyfont\bfseries\color{awesome}\printfield{addendum}\par}%
+  }%
   \par\vspace{0.3\baselineskip}
 }
 
