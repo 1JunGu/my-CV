@@ -54,6 +54,19 @@ jobs:
         with:
           name: CV-en
           path: CV-en.pdf
+      - name: Upload to Cloudflare R2
+        if: github.ref == 'refs/heads/main'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID || vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET }}
+        run: |
+          ts=$(date -u +%Y%m%dT%H%M%SZ)
+          # Latest: stable URL, short cache. Dated copy: immutable archive under CV/
+          aws s3 cp CV-en.pdf "s3://$R2_BUCKET/CV-en-latest.pdf" --endpoint-url "$R2_ENDPOINT" --content-type application/pdf --cache-control "public, max-age=300"
+          aws s3 cp CV-en.pdf "s3://$R2_BUCKET/CV/CV-en-$ts.pdf" --endpoint-url "$R2_ENDPOINT" --content-type application/pdf --cache-control "public, max-age=31536000, immutable"
 
   build-cn:
     needs: changes
@@ -69,3 +82,16 @@ jobs:
         with:
           name: CV-cn
           path: CV-cn.pdf
+      - name: Upload to Cloudflare R2
+        if: github.ref == 'refs/heads/main'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID || vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET }}
+        run: |
+          ts=$(date -u +%Y%m%dT%H%M%SZ)
+          # Latest: stable URL, short cache. Dated copy: immutable archive under CV/
+          aws s3 cp CV-cn.pdf "s3://$R2_BUCKET/CV-cn-latest.pdf" --endpoint-url "$R2_ENDPOINT" --content-type application/pdf --cache-control "public, max-age=300"
+          aws s3 cp CV-cn.pdf "s3://$R2_BUCKET/CV/CV-cn-$ts.pdf" --endpoint-url "$R2_ENDPOINT" --content-type application/pdf --cache-control "public, max-age=31536000, immutable"

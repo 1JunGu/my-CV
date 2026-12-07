@@ -93,6 +93,15 @@ latexmk -c -outdir=build-CV-en CV-en.tex         # 清理中间文件（保留 P
 - `CV-en.tex` 启用了 `\quote{...}` 座右铭，并默认引入 `research-interests`；
 - 两者共用同一份 `awesome-cv.cls` 与 `my_publications.bib`。
 
+## 云端构建与发布
+
+[.github/workflows/build-cv.yml](.github/workflows/build-cv.yml) 在推送时按改动范围分别编译中、英文版（`bib` / `cls` / 工作流文件的改动会触发两者），PDF 作为 Actions artifact 上传。推送到 `main` 时还会上传到 Cloudflare R2：
+
+- `CV-en-latest.pdf`、`CV-cn-latest.pdf`：固定链接，`Cache-Control: max-age=300`；
+- `CV/CV-en-<UTC 时间>.pdf`、`CV/CV-cn-<UTC 时间>.pdf`：带时间戳的存档（如 `20261208T014932Z`），永不覆盖。
+
+需要在仓库的 Actions secrets 中配置 `R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY`、`R2_ACCOUNT_ID`、`R2_BUCKET`（后两项也可放在 Variables）。
+
 ## 版本管理约定
 
 `.gitignore` 已忽略 LaTeX 中间文件、PDF、`build-*/` 输出目录、`.vscode/` 以及压缩包，仓库仅保存源码与字体。
