@@ -8,12 +8,12 @@
 .
 ├── CV-cn.tex               # 中文版主文件（导言区、个人信息、章节装配顺序）
 ├── CV-en.tex               # 英文版主文件
+├── Makefile                # 构建脚本（自动发现 CV-*.tex / CL-*.tex）
 ├── awesome-cv.cls          # 定制模板类（样式、页眉页脚、cventry/cvhonor/cvgrant* 等宏、文献样式）
 ├── my_publications.bib     # 全部论文条目，中英文共用
 ├── cv-cn/                  # 中文各章节，被 CV-cn.tex 通过 \input 引入
 ├── cv-en/                  # 英文各章节，被 CV-en.tex 通过 \input 引入
 ├── fonts/                  # 中文字体 STDongGuanTi（仅 CV-cn 使用，随仓库提供）
-├── icon.png                # 上游模板图标
 ├── LICENCE
 └── build-CV-cn/、build-CV-en/   # 编译输出（已被 .gitignore 忽略，可随时删除）
 ```
@@ -45,7 +45,19 @@
 
 在仓库根目录（即本 README 所在目录）执行，完整链路为 `xelatex → biber → xelatex ×2`。
 
-**命令行（推荐 latexmk）：**
+**Makefile（需要 `make`，Windows 下可用 Git Bash / MSYS2 / `choco install make`）：**
+
+```bash
+make            # 编译全部文档（CV-*.tex 与 CL-*.tex，自动发现）
+make en         # 仅英文版；make cn 为中文版；也可 make CV-en
+make watch D=CV-en   # 保存即重新编译
+make clean      # 清理中间文件，保留 PDF
+make distclean  # 删除 build-*/ 目录
+```
+
+新增求职信时，将根文件命名为 `CL-<名称>.tex`（输出到 `build-CL-<名称>/`），无需修改 Makefile；CI 工作流需另行添加对应 job。
+
+**命令行（不使用 make 时，直接调用 latexmk）：**
 
 ```powershell
 latexmk -xelatex -outdir=build-CV-en CV-en.tex   # 英文版 -> build-CV-en/CV-en.pdf
