@@ -1,126 +1,86 @@
-<h1 align="center">
-  <a href="https://github.com/posquit0/Awesome-CV" title="AwesomeCV Documentation">
-    <img alt="AwesomeCV" src="https://github.com/posquit0/Awesome-CV/raw/master/icon.png" width="200px" height="200px" />
-  </a>
-  <br />
-  Awesome CV
-</h1>
+# Jun Gu 的个人简历（LaTeX）
 
-<p align="center">
-  LaTeX template for your outstanding job application
-</p>
+基于 [Awesome-CV](https://github.com/posquit0/Awesome-CV)（CC BY-SA 4.0，见 [LICENCE](LICENCE)）定制的学术简历，提供中、英文两个版本，使用 XeLaTeX + Biber 编译。
 
-<div align="center">
-  <a href="https://www.paypal.me/posquit0">
-    <img alt="Donate" src="https://img.shields.io/badge/Donate-PayPal-blue.svg" />
-  </a>
-  <a href="https://github.com/posquit0/Awesome-CV/actions/workflows/main.yml">
-    <img alt="GitHub Actions" src="https://github.com/posquit0/Awesome-CV/actions/workflows/main.yml/badge.svg" />
-  </a>
-  <a href="https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/resume.pdf">
-    <img alt="Example Resume" src="https://img.shields.io/badge/resume-pdf-green.svg" />
-  </a>
-  <a href="https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/cv.pdf">
-    <img alt="Example CV" src="https://img.shields.io/badge/cv-pdf-green.svg" />
-  </a>
-  <a href="https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter.pdf">
-    <img alt="Example Coverletter" src="https://img.shields.io/badge/coverletter-pdf-green.svg" />
-  </a>
-</div>
+## 文件结构
 
-<br />
-
-## What is Awesome CV?
-
-**Awesome CV** is LaTeX template for a **CV(Curriculum Vitae)**, **Résumé** or **Cover Letter** inspired by [Fancy CV](https://www.sharelatex.com/templates/cv-or-resume/fancy-cv). It is easy to customize your own template, especially since it is really written by a clean, semantic markup.
-
-
-## Donate
-
-Please help keep this project alive! Donations are welcome and will go towards further development of this project.
-
-    PayPal: paypal.me/posquit0
-
-*Thank you for your support!*
-
-## Preview
-
-#### Résumé
-
-You can see [PDF](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/resume.pdf)
-
-| Page. 1 | Page. 2 |
-|:---:|:---:|
-| [![Résumé](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/resume-0.png)](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/resume.pdf)  | [![Résumé](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/resume-1.png)](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/resume.pdf) |
-
-#### Cover Letter
-
-You can see [PDF](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter.pdf)
-
-| Without Sections | With Sections |
-|:---:|:---:|
-| [![Cover Letter(Traditional)](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter-0.png)](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter.pdf)  | [![Cover Letter(Awesome)](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter-1.png)](https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter.pdf) |
-
-
-## Quick Start
-
-* [**Edit Résumé on OverLeaf.com**](https://www.overleaf.com/latex/templates/awesome-cv/tvmzpvdjfqxp)
-* [**Edit Cover Letter on OverLeaf.com**](https://www.overleaf.com/latex/templates/awesome-cv-cover-letter/pfzzjspkthbk)
-
-**_Note:_ Above services do not guarantee up-to-date source code of Awesome CV**
-
-
-## How to Use
-
-#### Requirements
-
-A full TeX distribution is assumed.  [Various distributions for different operating systems (Windows, Mac, \*nix) are available](http://tex.stackexchange.com/q/55437) but TeX Live is recommended.
-You can [install TeX from upstream](https://tex.stackexchange.com/q/1092) (recommended; most up-to-date) or use `sudo apt-get install texlive-full` if you really want that.  (It's generally a few years behind.)
-
-If you don't want to install the dependencies on your system, this can also be obtained via [Docker](https://docker.com).
-
-#### Usage
-
-At a command prompt, run
-
-```bash
-xelatex {your-cv}.tex
+```text
+.
+├── CV-cn.tex               # 中文版主文件（导言区、个人信息、章节装配顺序）
+├── CV-en.tex               # 英文版主文件
+├── awesome-cv.cls          # 定制模板类（样式、页眉页脚、cventry/cvhonor/cvgrant* 等宏、文献样式）
+├── my_publications.bib     # 全部论文条目，中英文共用
+├── cv-cn/                  # 中文各章节，被 CV-cn.tex 通过 \input 引入
+├── cv-en/                  # 英文各章节，被 CV-en.tex 通过 \input 引入
+├── fonts/                  # 中文字体 STDongGuanTi（仅 CV-cn 使用，随仓库提供）
+├── icon.png                # 上游模板图标
+├── LICENCE
+└── build-CV-cn/、build-CV-en/   # 编译输出（已被 .gitignore 忽略，可随时删除）
 ```
 
-Or using docker:
+`cv-cn/` 与 `cv-en/` 中的章节文件同名、一一对应：
 
-```bash
-docker run --rm --user $(id -u):$(id -g) -i -w "/doc" -v "$PWD":/doc thomasweise/texlive make
+| 文件 | 内容 | 备注 |
+| --- | --- | --- |
+| `research-interests.tex` | 研究方向 | 中文版当前在 `CV-cn.tex` 中被注释，未启用 |
+| `education.tex` | 教育背景 | |
+| `experiences.tex` | 工作经历 | |
+| `key-publications.tex` | 主要代表作 | 通过 `\nocite` 选取 bib 条目，按给定顺序排列 |
+| `presentation.tex` | 学术报告 | |
+| `honors.tex` | 学术奖励 | |
+| `grants.tex` | 科研资助 | 使用 `cvgrantcategory` / `\cvgrantentry` |
+| `academic-service.tex` | 学术服务 | |
+| `skills.tex` | 研究技能 | |
+| `coauthored-publications.tex` | 参与论文 | 通过 `\nocite` 选取，按年份倒序 |
+| `miscellaneous.tex` | 其他 | 两个版本当前均未启用 |
+
+章节的显示顺序由主文件中的 `\input{...}` 顺序决定；不需要的章节注释掉对应行即可。
+
+## 环境要求
+
+- TeX Live（或 MiKTeX）完整安装，需包含 `xelatex`、`biber` 以及宏包 `fontawesome5`、`simpleicons`、`roboto`、`sourcesanspro`、`xeCJK`、`biblatex`。
+- 中文字体已放在 `fonts/`，无需系统安装；英文字体由 `roboto`/`sourcesanspro` 宏包提供。
+
+## 编译
+
+在仓库根目录（即本 README 所在目录）执行，完整链路为 `xelatex → biber → xelatex ×2`。
+
+**命令行（推荐 latexmk）：**
+
+```powershell
+latexmk -xelatex -outdir=build-CV-en CV-en.tex   # 英文版 -> build-CV-en/CV-en.pdf
+latexmk -xelatex -outdir=build-CV-cn CV-cn.tex   # 中文版 -> build-CV-cn/CV-cn.pdf
+latexmk -c -outdir=build-CV-en CV-en.tex         # 清理中间文件（保留 PDF）
 ```
 
-In either case, this should result in the creation of ``{your-cv}.pdf``
+**VS Code（LaTeX Workshop）：** 工作区设置位于上一级目录的 `.vscode/settings.json`，其配置为：
 
+- 输出目录 `%DIR%/build-%DOCFILE%`，即 `CV-en.tex → build-CV-en/`；
+- 默认编译链 `xelatex → biber → xelatex ×2`；
+- 编译成功后自动清理 `.aux/.bbl/.bcf/.blg/.fls/.fdb_latexmk/.run.xml/.xdv`，保留 PDF。
 
-## Credit
+打开 `CV-cn.tex` 或 `CV-en.tex` 后直接编译即可。
 
-[**LaTeX**](https://www.latex-project.org) is a fantastic typesetting program that a lot of people use these days, especially the math and computer science people in academia.
+## 如何更新内容
 
-[**LaTeX FontAwesome**](https://github.com/furl/latex-fontawesome) is bindings for FontAwesome icons to be used in XeLaTeX.
+1. **个人信息**：修改主文件导言区的 `\name`、`\email`、`\homepage`、`\github`、`\googlescholar`、`\orcid` 等；不需要的项注释掉即可。
+2. **教育 / 经历 / 报告 / 奖励 / 技能**：直接编辑 `cv-cn/`、`cv-en/` 下对应文件。更新时中英文两边同步修改，保持一致。
+3. **论文**：
+   1. 在 `my_publications.bib` 中新增或更新条目（中英文共用）；
+   2. 在 `key-publications.tex`（代表作）或 `coauthored-publications.tex`（参与论文）中添加 `\nocite{<bibkey>}`；
+   3. 代表作使用 `\newrefcontext[sorting=none]`，顺序即 `\nocite` 的书写顺序；参与论文使用 `sorting=ydnt`（年份倒序）；
+   4. 两个章节均用 `\renewcommand{\publabelprefix}{J}` 设置编号前缀；代表作使用 `\setcounter{acvpub}{0}` 重置编号。
+4. **作者姓名高亮、通讯作者标记**：由 `awesome-cv.cls` 中的 `\myname`、`\mynamestyle`、`\correspondingmark`、`\setcorrespondingauthors` 控制，可在主文件导言区用 `\renewcommand` 覆盖。
+5. **科研资助**：`grants.tex` 中的 `\cvgrantnolabel`、`\cvgranttitleskip` 等宏用于调整标签与间距，条目格式为
+   `\cvgrantentry{<项目名称>}{<资助来源>}{<资助类型>}{<项目编号>}{<金额>}{<资助周期>}`。
+6. **版式**：页边距在主文件的 `\geometry{...}` 中；主题色由 `\colorlet{awesome}{...}` 设置（当前为 `awesome-red`）；字号与字体样式集中在 `awesome-cv.cls` 的 “Configuration for fonts” 部分。
 
-[**Roboto**](https://github.com/google/roboto) is the default font on Android and ChromeOS, and the recommended font for Google’s visual language, Material Design.
+## 中英文版本差异
 
-[**Source Sans Pro**](https://github.com/adobe-fonts/source-sans-pro) is a set of OpenType fonts that have been designed to work well in user interface (UI) environments.
+- `CV-cn.tex` 额外加载 `xeCJK` 并设置 `STDongGuanTi` 字体，页脚为“顾俊 · 个人简历”；
+- `CV-en.tex` 启用了 `\quote{...}` 座右铭，并默认引入 `research-interests`；
+- 两者共用同一份 `awesome-cv.cls` 与 `my_publications.bib`。
 
+## 版本管理约定
 
-## Contact
-
-You are free to take my `.tex` file and modify it to create your own resume. Please don't use my resume for anything else without my permission, though!
-
-If you have any questions, feel free to join me at [`#posquit0` on Freenode](irc://irc.freenode.net/posquit0) and ask away. Click [here](https://kiwiirc.com/client/irc.freenode.net/posquit0) to connect.
-
-Good luck!
-
-
-## Maintainers
-- [posquit0](https://github.com/posquit0)
-- [OJFord](https://github.com/OJFord)
-
-
-## See Also
-
-* [Awesome Identity](https://github.com/posquit0/hugo-awesome-identity) - A single-page Hugo theme to introduce yourself.
+`.gitignore` 已忽略 LaTeX 中间文件、PDF、`build-*/` 输出目录、`.vscode/` 以及压缩包，仓库仅保存源码与字体。
