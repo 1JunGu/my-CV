@@ -45,7 +45,7 @@
 
 在仓库根目录（即本 README 所在目录）执行，完整链路为 `xelatex → biber → xelatex ×2`。
 
-**Makefile（需要 `make`，Windows 下可用 Git Bash / MSYS2 / `choco install make`）：**
+**Makefile（需要 `make`，Windows 下可用 `scoop install make`）：**
 
 ```bash
 make            # 编译全部文档（CV-*.tex 与 CL-*.tex，自动发现）
