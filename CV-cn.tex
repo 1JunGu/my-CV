@@ -21,7 +21,12 @@
 \documentclass[11pt, a4paper]{awesome-cv}
 %\usepackage[UTF8]{ctex}
 \usepackage{xeCJK}
-%\setCJKmainfont{SimSun} % 设置中文字体为宋体
+% ST DongGuanTi (Shanghai Library), bundled in fonts/ so CI builds do not depend on system fonts
+\setCJKmainfont{STDongGuanTi}[
+  Path=fonts/, Extension=.ttf,
+  UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Regular, SlantedFont=*-Regular,
+  AutoFakeSlant=0.2]
 
 % Configure page margins with geometry
 \geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
@@ -100,7 +105,7 @@
 %	CV/RESUME CONTENT
 %	Each section is imported separately, open each file in turn to modify content
 %-------------------------------------------------------------------------------
-\input{cv-cn/research-interests.tex}
+%\input{cv-cn/research-interests.tex}
 \input{cv-cn/education.tex}
 \input{cv-cn/experiences.tex}
 \input{cv-cn/key-publications.tex}

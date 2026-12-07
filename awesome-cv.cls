@@ -708,20 +708,25 @@
   {\fontsize{9pt}{1em}\bodyfont\color{darktext}#1,
   \textit{\textbf{#2}}\par}
   \vspace{-2mm}
-  \hspace*{0.8em}{\fontsize{8pt}{1em}\bodyfont\color{darktext}#3, \color{graytext}Grant No. #5 (\textit{#6}), #4\par}%
+  \hspace*{0.8em}{\fontsize{8pt}{1em}\bodyfont\color{darktext}#3, \color{graytext}\ifstrempty{#5}{}{Grant No. #5 }(\textit{#6}), #4\par}%
 }
 
 % Grouped grants: category headings, bullet spacing and entry layout.
 \newlength{\cvgrantperiodwidth}
 \setlength{\cvgrantperiodwidth}{3.5cm}
+\newcommand{\cvgrantnolabel}{Grant No. }
+\newcommand{\cvgranttitleskip}{10.5pt}
+\newcommand{\cvgrantsubskip}{9.5pt}
+\newcommand{\cvgrantcatskip}{-1.0mm}
+\newcommand{\cvgrantitemsep}{3pt}
 \newenvironment{cvgrantcategory}[1]{%
-  \par\vspace{-1.0mm}%
+  \par\vspace{\cvgrantcatskip}%
   \noindent{\fontsize{10pt}{12pt}\bodyfont\bfseries\color{awesome}#1\par}%
   \nobreak
   \fontsize{9pt}{10.5pt}\bodyfont\mdseries\color{darktext}%
   \begin{itemize}[label=\textcolor{graytext}{\textbullet},
     leftmargin=1em, labelsep=4pt, topsep=2pt, partopsep=-5pt,
-    parsep=0pt, itemsep=3pt]%
+    parsep=0pt, itemsep=\cvgrantitemsep]%
 }{%
   \end{itemize}%
 }
@@ -732,12 +737,12 @@
   \begingroup
     \setlength{\parskip}{0pt}%
     \raggedright
-    {\fontsize{9pt}{10.5pt}\bodyfont\bfseries\color{darktext}#1\par}%
+    {\fontsize{9pt}{\cvgranttitleskip}\bodyfont\bfseries\color{darktext}#1\par}%
     \nobreak
-    \fontsize{8pt}{9.5pt}\bodyfont\mdseries\color{graytext}%
+    \fontsize{8pt}{\cvgrantsubskip}\bodyfont\mdseries\color{graytext}%
     \noindent
     \parbox[t]{\dimexpr\linewidth-\cvgrantperiodwidth-1em\relax}{%
-      \raggedright#2, #3, Grant No. #4 (#5)}%
+      \raggedright#2, #3\ifstrempty{#4}{}{, \cvgrantnolabel#4} (#5)}%
     \hfill
     \parbox[t]{\cvgrantperiodwidth}{\raggedleft\slshape#6}\par
   \endgroup
