@@ -1,0 +1,71 @@
+name: Build CV
+
+on:
+  push:
+    paths:
+      - "CV-en.tex"
+      - "cv-en/**"
+      - "CV-cn.tex"
+      - "cv-cn/**"
+      - "fonts/**"
+      - "my_publications.bib"
+      - "awesome-cv.cls"
+      - ".github/workflows/build-cv.yml"
+  workflow_dispatch:
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      en: ${{ steps.f.outputs.en }}
+      cn: ${{ steps.f.outputs.cn }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: f
+        with:
+          # Shared files (bib / cls / workflow) rebuild both versions
+          filters: |
+            shared: &shared
+              - "my_publications.bib"
+              - "awesome-cv.cls"
+              - ".github/workflows/build-cv.yml"
+            en:
+              - *shared
+              - "CV-en.tex"
+              - "cv-en/**"
+            cn:
+              - *shared
+              - "CV-cn.tex"
+              - "cv-cn/**"
+              - "fonts/**"
+
+  build-en:
+    needs: changes
+    if: needs.changes.outputs.en == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: CV-en.tex
+          latexmk_use_xelatex: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CV-en
+          path: CV-en.pdf
+
+  build-cn:
+    needs: changes
+    if: needs.changes.outputs.cn == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: CV-cn.tex
+          latexmk_use_xelatex: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CV-cn
+          path: CV-cn.pdf
