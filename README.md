@@ -78,7 +78,7 @@ latexmk -c -outdir=build-CV-en CV-en.tex         # 清理中间文件（保留 P
 1. **个人信息**：修改主文件导言区的 `\name`、`\email`、`\homepage`、`\github`、`\googlescholar`、`\orcid` 等；不需要的项注释掉即可。
 2. **教育 / 经历 / 报告 / 奖励 / 技能**：直接编辑 `cv-cn/`、`cv-en/` 下对应文件。更新时中英文两边同步修改，保持一致。
 3. **论文**：
-   1. 在 `my_publications.bib` 中新增或更新条目（中英文共用）；
+   1. 在 `my_publications.bib` 中新增或更新条目（中英文共用）。用提供的 bib 合并时，删掉每条记录的 `file` 字段（Zotero 本地 PDF 路径）；仓库里另行写上、导出文件里没有的字段要保留（目前是 `huangEstablishingModelingSystem2023` 的 `addendum`）；
    2. 在 `key-publications.tex`（代表作）或 `coauthored-publications.tex`（参与论文）中添加 `\nocite{<bibkey>}`；
    3. 代表作使用 `\newrefcontext[sorting=none]`，顺序即 `\nocite` 的书写顺序；参与论文使用 `sorting=ydnt`（年份倒序）；
    4. 两个章节均用 `\renewcommand{\publabelprefix}{J}` 设置编号前缀；代表作使用 `\setcounter{acvpub}{0}` 重置编号。
