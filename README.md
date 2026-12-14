@@ -13,7 +13,7 @@
 ├── my_publications.bib     # 全部论文条目，中英文共用
 ├── cv-cn/                  # 中文各章节，被 CV-cn.tex 通过 \input 引入
 ├── cv-en/                  # 英文各章节，被 CV-en.tex 通过 \input 引入
-├── fonts/                  # 中文字体 STDongGuanTi（仅 CV-cn 使用，随仓库提供）
+├── fonts/                  # 英文字体 Allo（OFL）、中文版 STDongGuanTi，随仓库提供
 ├── LICENCE
 └── build-CV-cn/、build-CV-en/   # 编译输出（已被 .gitignore 忽略，可随时删除）
 ```
@@ -38,8 +38,8 @@
 
 ## 环境要求
 
-- TeX Live（或 MiKTeX）完整安装，需包含 `xelatex`、`biber` 以及宏包 `fontawesome5`、`simpleicons`、`roboto`、`sourcesanspro`、`xeCJK`、`biblatex`。
-- 中文字体已放在 `fonts/`，无需系统安装；英文字体由 `roboto`/`sourcesanspro` 宏包提供。
+- TeX Live（或 MiKTeX）完整安装，需包含 `xelatex`、`biber` 以及宏包 `fontawesome5`、`simpleicons`、`xeCJK`、`biblatex`。
+- 英文字体 [Allo](https://allo.joshpuckett.me/)（`fonts/allo/`，OFL）与中文字体 STDongGuanTi（`fonts/`）已随仓库提供，无需系统安装。
 
 ## 编译
 
