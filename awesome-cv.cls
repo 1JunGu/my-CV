@@ -965,9 +965,6 @@
 \newcommand*{\acvpublabel}{%
   {\fontsize{9pt}{1em}\selectfont\bfseries\bodyfont\color{darktext}%
    [\publabelprefix\theacvpub]}}
-% Keep lines in a biblatex entry together. The article and proceedings
-% drivers also prevent breaks between the title, authors, and venue.
-\AtEveryBibitem{\interlinepenalty=10000\relax}
 \defbibenvironment{bibliography}
   {\list{}{%
      \setlength{\leftmargin}{0pt}%
@@ -990,16 +987,26 @@
    \noindent\hskip-\leftskip
    \makebox[\acvpublabelwidth][r]{\acvpublabel\hspace{\acvpublabelsep}}}
 
+% The number is already on the line. Keep the remaining fields in
+% one top-aligned box so the title, authors and DOI move together.
+\newenvironment{acvpubentry}{%
+  \begin{minipage}[t]{\dimexpr\linewidth-\acvpublabelwidth\relax}%
+    \noindent\ignorespaces
+}{%
+  \end{minipage}\par\vspace{0.3\baselineskip}%
+}
+
 \DeclareBibliographyDriver{article}{%
+  \begin{acvpubentry}%
   {%
     \fontsize{9pt}{1em}\bfseries\bodyfont\color{darktext}%
     \printfield{title}%
-    \par\nobreak%
+    \par%
   }%
   {%
     \fontsize{9pt}{1em}\bodyfont\color{darktext}%
     \printnames{author}%
-    \par\nobreak%
+    \par%
     \newblock%
   }%
     {%
@@ -1011,21 +1018,21 @@
       \printfield{doi}%
       \par% 确保结束段落
     }%
-    \par
-  \vspace{0.3\baselineskip}%
+  \end{acvpubentry}%
 }
 
 
 \DeclareBibliographyDriver{inproceedings}{%
+  \begin{acvpubentry}%
   {%
     \fontsize{9pt}{1em}\bfseries\bodyfont\color{darktext}%
     \printfield{title}%
-    \par\nobreak%
+    \par%
   }%
   {%
     \fontsize{9pt}{1em}\bodyfont\color{darktext}%
     \printnames{author}%
-    \par\nobreak%
+    \par%
     \newblock%
   }%
   {%
@@ -1042,7 +1049,7 @@
   \iffieldundef{addendum}{}{%
     {\fontsize{8pt}{1em}\bodyfont\bfseries\color{awesome}\printfield{addendum}\par}%
   }%
-  \par\vspace{0.3\baselineskip}
+  \end{acvpubentry}%
 }
 
 \DeclareBibliographyDriver{incollection}{%
