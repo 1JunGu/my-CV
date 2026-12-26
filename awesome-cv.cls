@@ -48,6 +48,7 @@
 %-------------------------------------------------------------------------------
 % Needed to make fixed length table
 \RequirePackage{array}
+\RequirePackage{tabularx}
 % Needed to handle list environment
 \RequirePackage{enumitem}
 % Needed to handle text alignment
@@ -77,10 +78,22 @@
 % Needed to use icons from font-awesome
 \RequirePackage{fontawesome5}
 % \RequirePackage{academicons}
-% Latest brand icons (GitHub / ORCID / Google Scholar)
-\RequirePackage{simpleicons}
+% XeTeX probes U+0020 in every OpenType font. SimpleIcons.otf has no
+% space, so select the package's Type 1 bindings just for this import.
+\ifxetex
+  \let\acv@saved@iftutex\iftutex
+  \let\iftutex\iffalse
+  \RequirePackage{simpleicons}
+  \let\iftutex\acv@saved@iftutex
+\else
+  \RequirePackage{simpleicons}
+\fi
+% Font Awesome 5's Type 1 globe (fontawesome5-mapping.def) avoids
+% xdvipdfmx's missing ToUnicode map for the Solid OpenType font.
+\newcommand*{\acvGlobe}{{\usefont{U}{fontawesomefree1}{solid}{n}\symbol{128}}}
+\RequirePackage{accsupp}
 \RequirePackage{roboto}
-\RequirePackage[default,opentype]{sourcesanspro}
+\RequirePackage[default,opentype]{sourcesans}
 % Needed for the photo ID
 \RequirePackage[skins]{tcolorbox}
 % Needed to deal a paragraphs
@@ -174,9 +187,9 @@
 %-------------------------------------------------------------------------------
 \newcommand*{\headerfont}{\roboto}
 \newcommand*{\headerfontlight}{\robotolight}
-\newcommand*{\footerfont}{\sourcesanspro}
-\newcommand*{\bodyfont}{\sourcesanspro}
-\newcommand*{\bodyfontlight}{\sourcesansprolight}
+\newcommand*{\footerfont}{\sourcesans}
+\newcommand*{\bodyfont}{\sourcesans}
+\newcommand*{\bodyfontlight}{\sourcesanslight}
 
 %-------------------------------------------------------------------------------
 %                Configuration for styles
@@ -428,6 +441,10 @@
 \newcommand{\acvHeaderAfterNameSkip}{.8mm}
 \newcommand{\acvHeaderAfterPositionSkip}{.4mm}
 \newcommand{\acvHeaderAfterAddressSkip}{-.5mm}
+% Copy the link text without a decorative icon's private glyph code.
+\newcommand*{\acvHeaderIcon}[1]{%
+  \BeginAccSupp{ActualText={}}{#1}\EndAccSupp{}%
+}
 \newcommand{\acvHeaderIconSep}{\space}
 \newcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
 \newcommand{\acvHeaderAfterSocialSkip}{6mm}
@@ -482,9 +499,9 @@
     \setlength{\headertextwidth}{0.76\textwidth}
     \setlength{\headerphotowidth}{0.24\textwidth}
   }%
-  \begin{minipage}[c]{\headerphotowidth}%
+  \noindent\begin{minipage}[c]{\headerphotowidth}%
     \ifthenelse{\equal{\@photoalign}{left}}{\raggedright\drawphoto}{}
-  \end{minipage}
+  \end{minipage}%
   \begin{minipage}[c]{\headertextwidth}
     \ifthenelse{\equal{#1}{L}}{\raggedright}{\ifthenelse{\equal{#1}{R}}{\raggedleft}{\centering}}
     \headerfirstnamestyle{\@firstname}\headerlastnamestyle{{}\acvHeaderNameDelim\@lastname}%
@@ -504,7 +521,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{mailto:\@email}{\simpleicon{gmail}\acvHeaderIconSep\@email}%
+          \href{mailto:\@email}{\acvHeaderIcon{\simpleicon{gmail}}\acvHeaderIconSep\@email}%
         }%
       \ifthenelse{\isundefined{\@dateofbirth}}%
         {}%
@@ -517,13 +534,13 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://\@homepage}{\faGlobe\acvHeaderIconSep\@homepage}%
+          \href{https://\@homepage}{\acvHeaderIcon{\acvGlobe}\acvHeaderIconSep\@homepage}%
         }%
       \ifthenelse{\isundefined{\@github}}%
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://github.com/\@github}{\simpleicon{github}\acvHeaderIconSep\@github}%
+          \href{https://github.com/\@github}{\acvHeaderIcon{\simpleicon{github}}\acvHeaderIconSep\@github}%
         }%
       \ifthenelse{\isundefined{\@gitlab}}%
         {}%
@@ -553,7 +570,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://orcid.org/\@orcid}{\simpleicon{orcid}\acvHeaderIconSep\@orcid}%
+          \href{https://orcid.org/\@orcid}{\acvHeaderIcon{\simpleicon{orcid}}\acvHeaderIconSep\@orcid}%
         }%
       \ifthenelse{\isundefined{\@twitter}}%
         {}%
@@ -619,7 +636,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://scholar.google.com/citations?user=\@googlescholarid}{\simpleicon{googlescholar}\acvHeaderIconSep\@googlescholarname}%
+          \href{https://scholar.google.com/citations?user=\@googlescholarid}{\acvHeaderIcon{\simpleicon{googlescholar}}\acvHeaderIconSep\@googlescholarname}%
         }%
       \ifthenelse{\isundefined{\@extrainfo}}%
         {}%
@@ -806,18 +823,18 @@
   \honordatestyle{#4} & \honorpositionstyle{#1}\ifempty{#2}{}{,} \honortitlestyle{#2} & \honorlocationstyle{#3} \\
 }
 
-% Define an environment for cvskill
-\newenvironment{cvskills}{%
-  \vspace{\acvSectionContentTopSkip}
-  \vspace{-2.0mm}
-  \begin{center}
-    \setlength\tabcolsep{1ex}
-    \setlength{\extrarowheight}{0pt}
-    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} r L{\textwidth * \real{0.9}}}
-}{%
-    \end{tabular*}
-  \end{center}
-}
+% Keep the optional heading and its table together, even when a skill wraps.
+\NewDocumentEnvironment{cvskills}{O{} +b}{%
+  \par\noindent\begin{minipage}{\linewidth}
+    \ifstrempty{#1}{}{\cvsection{#1}\par}%
+    \vspace{\acvSectionContentTopSkip}%
+    \vspace{-2.0mm}%
+    \setlength{\tabcolsep}{1ex}%
+    \begin{tabularx}{\linewidth}{@{}r >{\raggedright\arraybackslash}X@{}}
+      #2
+    \end{tabularx}%
+  \end{minipage}\par
+}{}
 % Define a line of cv information(skill)
 % Usage: \cvskill{<type>}{<skillset>}
 \newcommand*{\cvskill}[2]{%

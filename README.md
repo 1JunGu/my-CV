@@ -38,8 +38,8 @@
 
 ## 环境要求
 
-- TeX Live（或 MiKTeX）完整安装，需包含 `xelatex`、`biber` 以及宏包 `fontawesome5`、`simpleicons`、`roboto`、`sourcesanspro`、`xeCJK`、`biblatex`。
-- 中文字体已放在 `fonts/`，无需系统安装；英文字体由 `roboto`/`sourcesanspro` 宏包提供。
+- TeX Live（或 MiKTeX）完整安装，需包含 `xelatex`、`biber` 以及宏包 `fontawesome5`、`simpleicons`、`accsupp`、`tabularx`、`roboto`、`sourcesans`、`xeCJK`、`biblatex`。
+- 中文字体已放在 `fonts/`，无需系统安装；英文字体由 `roboto`/`sourcesans` 宏包提供。
 
 ## 编译
 
