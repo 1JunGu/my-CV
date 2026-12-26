@@ -828,9 +828,10 @@
   \par\noindent\begin{minipage}{\linewidth}
     \ifstrempty{#1}{}{\cvsection{#1}\par}%
     \vspace{\acvSectionContentTopSkip}%
-    \vspace{-2.0mm}%
     \setlength{\tabcolsep}{1ex}%
-    \begin{tabularx}{\linewidth}{@{}r >{\raggedright\arraybackslash}X@{}}
+    % Reuse the template's vertically centered, left-aligned column.
+    \renewcommand{\tabularxcolumn}[1]{L{##1}}%
+    \begin{tabularx}{\linewidth}{@{}r X@{}}
       #2
     \end{tabularx}%
   \end{minipage}\par
@@ -964,6 +965,9 @@
 \newcommand*{\acvpublabel}{%
   {\fontsize{9pt}{1em}\selectfont\bfseries\bodyfont\color{darktext}%
    [\publabelprefix\theacvpub]}}
+% Keep lines in a biblatex entry together. The article and proceedings
+% drivers also prevent breaks between the title, authors, and venue.
+\AtEveryBibitem{\interlinepenalty=10000\relax}
 \defbibenvironment{bibliography}
   {\list{}{%
      \setlength{\leftmargin}{0pt}%
@@ -990,12 +994,12 @@
   {%
     \fontsize{9pt}{1em}\bfseries\bodyfont\color{darktext}%
     \printfield{title}%
-    \par%
+    \par\nobreak%
   }%
   {%
     \fontsize{9pt}{1em}\bodyfont\color{darktext}%
     \printnames{author}%
-    \par%
+    \par\nobreak%
     \newblock%
   }%
     {%
@@ -1016,12 +1020,12 @@
   {%
     \fontsize{9pt}{1em}\bfseries\bodyfont\color{darktext}%
     \printfield{title}%
-    \par%
+    \par\nobreak%
   }%
   {%
     \fontsize{9pt}{1em}\bodyfont\color{darktext}%
     \printnames{author}%
-    \par%
+    \par\nobreak%
     \newblock%
   }%
   {%
