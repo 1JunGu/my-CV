@@ -56,39 +56,22 @@
 
 
 %-------------------------------------------------------------------------------
-%	PERSONAL INFORMATION
-%	Comment any of the lines below if they are not required
+% PUBLIC PROFILE
 %-------------------------------------------------------------------------------
-% Available options: circle|rectangle,edge/noedge,left/right
-% \photo{./examples/profile.png}
 % Keep Chinese text upright inside the template's Latin small-caps styles.
 \name{}{\textup{顾俊}}
-%\position{Postdoctoral Scientist{\enskip\cdotp\enskip}University of Science and Technology of China}
-%\address{No.96, Jinzhai Road, Hefei, 23006, China}
-
-%\mobile{(+86) 15856150099}
-%\email{jungu.atmos@gmail.com}
 \email{jungu@fudan.edu.cn}
-%\dateofbirth{January 10th, 1999}
 \homepage{1jungu.github.io}
 \github{1jungu}
-% \linkedin{1jungu}
-% \twitter{@LinjunGu99}
 \googlescholar{s65qH50AAAAJ}{Jun Gu}
 \orcid{0000-0001-6129-3191}
-%% \firstname and \lastname will be used
-% \extrainfo{extra information}
-
-%\quote{``Protect us with advanced model in a warming world"}
 
 %-------------------------------------------------------------------------------
-%	BIBLIOGRAPHY
+% BIBLIOGRAPHY
 %-------------------------------------------------------------------------------
-\addbibresource{my_publications.bib} % Specify the bibliography file to include publications
-%\setlength{\bibhang}{0pt}
+\addbibresource{my_publications.bib}
+\input{shared/publications.tex}
 
-
-%-------------------------------------------------------------------------------
 \begin{document}
 
 % Print the header with above personal information
@@ -99,26 +82,24 @@
 % Leave any of these blank if they are not needed
 \makecvfooter
   {\today}
-  %{2025/10/10}
   {\textup{顾俊~~~·~~~个人简历}}
   {\thepage}
 
 
 %-------------------------------------------------------------------------------
 %	CV/RESUME CONTENT
-%	Each section is imported separately, open each file in turn to modify content
+% Language-specific sections and shared publication groups
 %-------------------------------------------------------------------------------
 %\input{cv-cn/research-interests.tex}
 \input{cv-cn/education.tex}
 \input{cv-cn/experiences.tex}
-\input{cv-cn/key-publications.tex}
+\cvSelectedPublications{主要代表作}
 \input{cv-cn/presentation.tex}
 \input{cv-cn/honors.tex}
 \input{cv-cn/grants.tex}
 \input{cv-cn/academic-service.tex}
 \input{cv-cn/skills.tex}
-\input{cv-cn/coauthored-publications.tex}
-%\input{cv/miscellaneous.tex}
+\cvCoauthoredPublications{参与论文}
 
 %-------------------------------------------------------------------------------
 \end{document}
