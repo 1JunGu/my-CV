@@ -75,22 +75,8 @@
 \defaultfontfeatures{Ligatures=TeX}
 % Needed to manage math fonts
 \RequirePackage{unicode-math}
-% Needed to use icons from font-awesome
-\RequirePackage{fontawesome5}
-% \RequirePackage{academicons}
-% XeTeX probes U+0020 in every OpenType font. SimpleIcons.otf has no
-% space, so select the package's Type 1 bindings just for this import.
-\ifxetex
-  \let\acv@saved@iftutex\iftutex
-  \let\iftutex\iffalse
-  \RequirePackage{simpleicons}
-  \let\iftutex\acv@saved@iftutex
-\else
-  \RequirePackage{simpleicons}
-\fi
-% Font Awesome 5's Type 1 globe (fontawesome5-mapping.def) avoids
-% xdvipdfmx's missing ToUnicode map for the Solid OpenType font.
-\newcommand*{\acvGlobe}{{\usefont{U}{fontawesomefree1}{solid}{n}\symbol{128}}}
+% A single icon set for the five public profile links.
+\RequirePackage{fontawesome7}
 \RequirePackage{accsupp}
 \RequirePackage{roboto}
 \RequirePackage[default,opentype]{sourcesans}
@@ -198,7 +184,8 @@
 % For fundamental structures
 \newcommand*{\headerfirstnamestyle}[1]{{\fontsize{32pt}{1em}\headerfontlight\color{text}\Huge\scshape #1}}
 \newcommand*{\headerlastnamestyle}[1]{{\fontsize{32pt}{1em}\headerfont\bfseries\color{text}\Huge\scshape #1}}
-\newcommand*{\headerpositionstyle}[1]{{\fontsize{7.6pt}{1em}\bodyfont\scshape\color{awesome} #1}}
+\newcommand*{\headerpositionstyle}[1]{{\bodyfont\fontsize{10pt}{12pt}\selectfont\bfseries\color{text}#1}}
+\newcommand*{\headeraffiliationstyle}[1]{{\bodyfont\fontsize{9pt}{11pt}\selectfont\color{graytext}#1}}
 \newcommand*{\headeraddressstyle}[1]{{\fontsize{8pt}{1em}\headerfont\itshape\color{lighttext} #1}}
 \newcommand*{\headersocialstyle}[1]{{\fontsize{9pt}{1em}\headerfont\color{text} #1}}
 \newcommand*{\headerquotestyle}[1]{{\fontsize{9pt}{1em}\bodyfont\itshape\color{darktext} #1}}
@@ -283,6 +270,7 @@
 % Define writer's position
 % Usage: \position{<position>}
 \newcommand*{\position}[1]{\def\@position{#1}}
+\newcommand*{\affiliation}[1]{\def\@affiliation{#1}}
 
 % Defines writer's mobile (optional)
 % Usage: \mobile{<mobile number>}
@@ -504,11 +492,21 @@
   \end{minipage}%
   \begin{minipage}[c]{\headertextwidth}
     \ifthenelse{\equal{#1}{L}}{\raggedright}{\ifthenelse{\equal{#1}{R}}{\raggedleft}{\centering}}
-    \headerfirstnamestyle{\@firstname}\headerlastnamestyle{{}\acvHeaderNameDelim\@lastname}%
-    \\[\acvHeaderAfterNameSkip]%
-    \ifthenelse{\isundefined{\@position}}{}{\headerpositionstyle{\@position\\[\acvHeaderAfterPositionSkip]}}%
+    \makebox[\linewidth][s]{%
+      \ifdefempty{\@firstname}{}{\headerfirstnamestyle{\@firstname}\acvHeaderNameDelim}%
+      \headerlastnamestyle{\@lastname}%
+      \hfill
+      \ifdefined\@position
+        \parbox[b]{.55\linewidth}{\raggedleft
+          \headerpositionstyle{\@position}%
+          \ifdefined\@affiliation
+            \\[\acvHeaderAfterPositionSkip]\headeraffiliationstyle{\@affiliation}%
+          \fi
+        }%
+      \fi
+    }\\[\acvHeaderAfterNameSkip]%
     \ifthenelse{\isundefined{\@address}}{}{\headeraddressstyle{\@address\\[\acvHeaderAfterAddressSkip]}}%
-    \headersocialstyle{%
+    \makebox[\linewidth][s]{\headersocialstyle{%
       \newbool{isstart}%
       \setbool{isstart}{true}%
       \ifthenelse{\isundefined{\@mobile}}%
@@ -521,7 +519,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{mailto:\@email}{\acvHeaderIcon{\simpleicon{gmail}}\acvHeaderIconSep\@email}%
+          \href{mailto:\@email}{\acvHeaderIcon{\faEnvelope}\acvHeaderIconSep\@email}%
         }%
       \ifthenelse{\isundefined{\@dateofbirth}}%
         {}%
@@ -534,13 +532,13 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://\@homepage}{\acvHeaderIcon{\acvGlobe}\acvHeaderIconSep\@homepage}%
+          \href{https://\@homepage}{\acvHeaderIcon{\faGlobe}\acvHeaderIconSep\@homepage}%
         }%
       \ifthenelse{\isundefined{\@github}}%
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://github.com/\@github}{\acvHeaderIcon{\simpleicon{github}}\acvHeaderIconSep\@github}%
+          \href{https://github.com/\@github}{\acvHeaderIcon{\faGithub}\acvHeaderIconSep\@github}%
         }%
       \ifthenelse{\isundefined{\@gitlab}}%
         {}%
@@ -570,7 +568,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://orcid.org/\@orcid}{\acvHeaderIcon{\simpleicon{orcid}}\acvHeaderIconSep\@orcid}%
+          \href{https://orcid.org/\@orcid}{\acvHeaderIcon{\faOrcid}\acvHeaderIconSep\@orcid}%
         }%
       \ifthenelse{\isundefined{\@twitter}}%
         {}%
@@ -636,7 +634,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://scholar.google.com/citations?user=\@googlescholarid}{\acvHeaderIcon{\simpleicon{googlescholar}}\acvHeaderIconSep\@googlescholarname}%
+          \href{https://scholar.google.com/citations?user=\@googlescholarid}{\acvHeaderIcon{\faGoogleScholar}\acvHeaderIconSep\@googlescholarname}%
         }%
       \ifthenelse{\isundefined{\@extrainfo}}%
         {}%
@@ -644,7 +642,7 @@
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
           \@extrainfo%
         }%
-    } \\[\acvHeaderAfterSocialSkip]%
+    }}\\[\acvHeaderAfterSocialSkip]%
     \ifthenelse{\isundefined{\@quote}}%
       {}%
       {\headerquotestyle{\@quote\\}\vspace{\acvHeaderAfterQuoteSkip}}%
@@ -1037,7 +1035,10 @@
   }%
   {%
     \fontsize{8pt}{1em}\bodyfont\color{graytext}%
-    \printfield{booktitle}%
+    % Keep the complete proceedings title in the bibliography database.
+    \iffieldequalstr{entrykey}{huangEstablishingModelingSystem2023}
+      {\printtext[booktitle]{Proceedings of SC'23}}
+      {\printfield{booktitle}}%
     \setunit{\addcomma\space}%
     \printfield{year}%
     \setunit{\addcomma\space}%

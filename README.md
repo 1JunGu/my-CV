@@ -36,7 +36,7 @@
 
 ## 环境要求
 
-- TeX Live（或 MiKTeX）完整安装，需包含 `xelatex`、`biber` 以及宏包 `fontawesome5`、`simpleicons`、`accsupp`、`tabularx`、`roboto`、`sourcesans`、`xeCJK`、`biblatex`。
+- TeX Live（或 MiKTeX）完整安装，需包含 `xelatex`、`biber` 以及宏包 `fontawesome7`、`accsupp`、`tabularx`、`roboto`、`sourcesans`、`xeCJK`、`biblatex`。
 - 中文字体已放在 `fonts/`，无需系统安装；英文字体由 `roboto`/`sourcesans` 宏包提供。
 
 ## 编译
@@ -73,7 +73,7 @@ latexmk -c -outdir=build-CV-en CV-en.tex         # 清理中间文件（保留 P
 
 ## 如何更新内容
 
-1. **个人信息**：修改主文件导言区的 `\name`、`\email`、`\homepage`、`\github`、`\googlescholar`、`\orcid` 等；只提交打算公开的信息，注释也会随源码公开。
+1. **个人信息**：修改主文件导言区的 `\name`、`\position`、`\affiliation`、`\email`、`\homepage`、`\github`、`\googlescholar`、`\orcid` 等；只提交打算公开的信息，注释也会随源码公开。
 2. **教育 / 经历 / 报告 / 奖励 / 技能**：直接编辑 `cv-cn/`、`cv-en/` 下对应文件。更新时中英文两边同步修改，保持一致。
 3. **论文**：
    1. 在 `my_publications.bib` 中更新文献。导入 Zotero 导出文件时去掉 `file` 字段，保留手工添加的 `addendum`。
