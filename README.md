@@ -11,6 +11,7 @@
 ├── Makefile                # 构建脚本（自动发现 CV-*.tex / CL-*.tex）
 ├── awesome-cv.cls          # 定制模板类（样式、页眉页脚、cventry/cvhonor/cvgrant* 等宏、文献样式）
 ├── my_publications.bib     # 全部论文条目，中英文共用
+├── shared/publications.tex # 双语共用的代表作与参与论文清单、排序和编号
 ├── cv-cn/                  # 中文各章节，被 CV-cn.tex 通过 \input 引入
 ├── cv-en/                  # 英文各章节，被 CV-en.tex 通过 \input 引入
 ├── fonts/                  # 中文字体 STDongGuanTi（仅 CV-cn 使用，随仓库提供）
@@ -25,16 +26,13 @@
 | `research-interests.tex` | 研究方向 | 中文版当前在 `CV-cn.tex` 中被注释，未启用 |
 | `education.tex` | 教育背景 | |
 | `experiences.tex` | 工作经历 | |
-| `key-publications.tex` | 主要代表作 | 通过 `\nocite` 选取 bib 条目，按给定顺序排列 |
 | `presentation.tex` | 学术报告 | |
 | `honors.tex` | 学术奖励 | |
 | `grants.tex` | 科研资助 | 使用 `cvgrantcategory` / `\cvgrantentry` |
 | `academic-service.tex` | 学术服务 | |
 | `skills.tex` | 研究技能 | |
-| `coauthored-publications.tex` | 参与论文 | 通过 `\nocite` 选取，按年份倒序 |
-| `miscellaneous.tex` | 其他 | 两个版本当前均未启用 |
 
-章节的显示顺序由主文件中的 `\input{...}` 顺序决定；不需要的章节注释掉对应行即可。
+两份主文件通过 `\input` 引入各自的章节，用 `\cvSelectedPublications{标题}` 和 `\cvCoauthoredPublications{标题}` 指定论文分组的位置和本地化标题。
 
 ## 环境要求
 
@@ -75,13 +73,12 @@ latexmk -c -outdir=build-CV-en CV-en.tex         # 清理中间文件（保留 P
 
 ## 如何更新内容
 
-1. **个人信息**：修改主文件导言区的 `\name`、`\email`、`\homepage`、`\github`、`\googlescholar`、`\orcid` 等；不需要的项注释掉即可。
+1. **个人信息**：修改主文件导言区的 `\name`、`\email`、`\homepage`、`\github`、`\googlescholar`、`\orcid` 等；只提交打算公开的信息，注释也会随源码公开。
 2. **教育 / 经历 / 报告 / 奖励 / 技能**：直接编辑 `cv-cn/`、`cv-en/` 下对应文件。更新时中英文两边同步修改，保持一致。
 3. **论文**：
-   1. 在 `my_publications.bib` 中新增或更新条目（中英文共用）；
-   2. 在 `key-publications.tex`（代表作）或 `coauthored-publications.tex`（参与论文）中添加 `\nocite{<bibkey>}`；
-   3. 代表作使用 `\newrefcontext[sorting=none]`，顺序即 `\nocite` 的书写顺序；参与论文使用 `sorting=ydnt`（年份倒序）；
-   4. 两个章节均用 `\renewcommand{\publabelprefix}{J}` 设置编号前缀；代表作使用 `\setcounter{acvpub}{0}` 重置编号。
+   1. 在 `my_publications.bib` 中更新文献。导入 Zotero 导出文件时去掉 `file` 字段，保留手工添加的 `addendum`。
+   2. 在 [shared/publications.tex](shared/publications.tex) 的对应分组中添加一行 `\nocite{<bibkey>}`。每篇只列一次，两种语言同步生效。
+   3. 代表作按清单顺序从 J1 编号（`sorting=none`），参与论文按年份倒序（`sorting=ydnt`）接续编号。调整分组时把原行移到另一组。
 4. **作者姓名高亮、通讯作者标记**：由 `awesome-cv.cls` 中的 `\myname`、`\mynamestyle`、`\correspondingmark`、`\setcorrespondingauthors` 控制，可在主文件导言区用 `\renewcommand` 覆盖。
 5. **科研资助**：`grants.tex` 中的 `\cvgrantnolabel`、`\cvgranttitleskip` 等宏用于调整标签与间距，条目格式为
    `\cvgrantentry{<项目名称>}{<资助来源>}{<资助类型>}{<项目编号>}{<金额>}{<资助周期>}`。
@@ -91,11 +88,17 @@ latexmk -c -outdir=build-CV-en CV-en.tex         # 清理中间文件（保留 P
 
 - `CV-cn.tex` 额外加载 `xeCJK` 并设置 `STDongGuanTi` 字体，页脚为“顾俊 · 个人简历”；
 - `CV-en.tex` 启用了 `\quote{...}` 座右铭，并默认引入 `research-interests`；
-- 两者共用同一份 `awesome-cv.cls` 与 `my_publications.bib`。
+- 两者共用 `awesome-cv.cls`、`my_publications.bib` 和 `shared/publications.tex`。
 
 ## 云端构建与发布
 
-[.github/workflows/build-cv.yml](.github/workflows/build-cv.yml) 在推送时按改动范围分别编译中、英文版（`bib` / `cls` / 工作流文件的改动会触发两者），PDF 作为 Actions artifact 上传。推送到 `main` 时还会上传到 Cloudflare R2：
+[.github/workflows/build-cv.yml](.github/workflows/build-cv.yml) 使用语言矩阵复用编译和上传步骤。
+
+- 修改某一语言的主文件或章节时只编译该版本，`fonts/` 只触发中文。
+- 修改 `shared/`、`my_publications.bib`、`awesome-cv.cls` 或工作流本身时编译两个版本。手动触发也编译两版。
+- 构建前检查简历源文件中的电话、生日、地址字段，以及文献库中的本地附件字段。检查包含注释，命中时只列文件名。推送前仍需自行核对公开内容。
+
+各版本分别上传同名 PDF 到 GitHub Actions artifacts。只有在 `main` 上运行时才发布到 Cloudflare R2。
 
 - `CV-en-latest.pdf`、`CV-cn-latest.pdf`：固定链接，`Cache-Control: max-age=300`；
 - `CV/CV-en-<UTC 时间>.pdf`、`CV/CV-cn-<UTC 时间>.pdf`：带时间戳的存档（如 `20261208T014932Z`），永不覆盖。

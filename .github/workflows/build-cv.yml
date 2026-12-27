@@ -8,30 +8,41 @@ on:
       - "CV-cn.tex"
       - "cv-cn/**"
       - "fonts/**"
+      - "shared/**"
       - "my_publications.bib"
       - "awesome-cv.cls"
       - ".github/workflows/build-cv.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   changes:
     runs-on: ubuntu-latest
     outputs:
-      en: ${{ steps.f.outputs.en }}
-      cn: ${{ steps.f.outputs.cn }}
+      languages: ${{ github.event_name == 'workflow_dispatch' && '["en","cn"]' || steps.filter.outputs.changes }}
     steps:
       - uses: actions/checkout@v7
+      - name: Check for private fields without printing their contents
+        run: |
+          if git grep -IlE '\\(mobile|dateofbirth|address)[[:space:]]*\{' -- 'CV-*.tex' 'cv-*/*.tex' 'shared/*.tex' ||
+             git grep -IilE '^[[:space:]%]*file[[:space:]]*=' -- my_publications.bib; then
+            echo "::error::Remove private contact fields or local attachment paths from the public CV sources."
+            exit 1
+          fi
       - uses: dorny/paths-filter@v4
-        id: f
+        id: filter
+        if: github.event_name == 'push'
         with:
-          # Shared files (bib / cls / workflow) rebuild both versions
+          # Only language names should appear in the matrix.
           filters: |
-            shared: &shared
-              - "my_publications.bib"
-              - "awesome-cv.cls"
-              - ".github/workflows/build-cv.yml"
             en:
-              - *shared
+              - &shared
+                - "shared/**"
+                - "my_publications.bib"
+                - "awesome-cv.cls"
+                - ".github/workflows/build-cv.yml"
               - "CV-en.tex"
               - "cv-en/**"
             cn:
@@ -40,21 +51,28 @@ jobs:
               - "cv-cn/**"
               - "fonts/**"
 
-  build-en:
+  build:
+    name: build-${{ matrix.lang }}
     needs: changes
-    environment: R2_ACCESS
-    if: needs.changes.outputs.en == 'true' || github.event_name == 'workflow_dispatch'
+    if: needs.changes.outputs.languages != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: ${{ fromJSON(needs.changes.outputs.languages) }}
     runs-on: ubuntu-latest
+    environment: R2_ACCESS
+    env:
+      CV: CV-${{ matrix.lang }}
     steps:
       - uses: actions/checkout@v7
       - uses: xu-cheng/latex-action@v3
         with:
-          root_file: CV-en.tex
+          root_file: ${{ env.CV }}.tex
           latexmk_use_xelatex: true
       - uses: actions/upload-artifact@v7
         with:
-          name: CV-en
-          path: CV-en.pdf
+          name: ${{ env.CV }}
+          path: ${{ env.CV }}.pdf
       - name: Upload to Cloudflare R2
         if: github.ref == 'refs/heads/main'
         env:
@@ -65,35 +83,5 @@ jobs:
           R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET }}
         run: |
           ts=$(date -u +%Y%m%dT%H%M%SZ)
-          # Latest: stable URL, short cache. Dated copy: immutable archive under CV/
-          aws s3 cp CV-en.pdf "s3://$R2_BUCKET/CV-en-latest.pdf" --endpoint-url "$R2_ENDPOINT" --content-type application/pdf --cache-control "public, max-age=300"
-          aws s3 cp CV-en.pdf "s3://$R2_BUCKET/CV/CV-en-$ts.pdf" --endpoint-url "$R2_ENDPOINT" --content-type application/pdf --cache-control "public, max-age=31536000, immutable"
-
-  build-cn:
-    needs: changes
-    environment: R2_ACCESS
-    if: needs.changes.outputs.cn == 'true' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: xu-cheng/latex-action@v3
-        with:
-          root_file: CV-cn.tex
-          latexmk_use_xelatex: true
-      - uses: actions/upload-artifact@v7
-        with:
-          name: CV-cn
-          path: CV-cn.pdf
-      - name: Upload to Cloudflare R2
-        if: github.ref == 'refs/heads/main'
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: auto
-          R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID || vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
-          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET }}
-        run: |
-          ts=$(date -u +%Y%m%dT%H%M%SZ)
-          # Latest: stable URL, short cache. Dated copy: immutable archive under CV/
-          aws s3 cp CV-cn.pdf "s3://$R2_BUCKET/CV-cn-latest.pdf" --endpoint-url "$R2_ENDPOINT" --content-type application/pdf --cache-control "public, max-age=300"
-          aws s3 cp CV-cn.pdf "s3://$R2_BUCKET/CV/CV-cn-$ts.pdf" --endpoint-url "$R2_ENDPOINT" --content-type application/pdf --cache-control "public, max-age=31536000, immutable"
+          aws s3 cp "$CV.pdf" "s3://$R2_BUCKET/$CV-latest.pdf" --endpoint-url "$R2_ENDPOINT" --content-type application/pdf --cache-control "public, max-age=300"
+          aws s3 cp "$CV.pdf" "s3://$R2_BUCKET/CV/$CV-$ts.pdf" --endpoint-url "$R2_ENDPOINT" --content-type application/pdf --cache-control "public, max-age=31536000, immutable"
