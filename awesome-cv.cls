@@ -426,7 +426,7 @@
 %% Define helper macros a user can change easily
 % Header
 \newcommand{\acvHeaderNameDelim}{\space}
-\newcommand{\acvHeaderAfterNameSkip}{.8mm}
+\newcommand{\acvHeaderAfterNameSkip}{2.8mm}
 \newcommand{\acvHeaderAfterPositionSkip}{.4mm}
 \newcommand{\acvHeaderAfterAddressSkip}{-.5mm}
 % Copy the link text without a decorative icon's private glyph code.
